@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 from sqlalchemy.orm import joinedload
 from api.models import Workout, Routine
-from api.deps import db_dependency, user_dependency
+from api.dependencies import db_dependency, user_dependency
 from api.schemas.routines import RoutineCreate
 
 router = APIRouter(prefix="/routines", tags=["routines"])

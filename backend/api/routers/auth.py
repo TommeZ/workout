@@ -6,7 +6,7 @@ from jose import jwt
 from dotenv import load_dotenv
 import os
 from api.models import User
-from api.deps import db_dependency, bcrypt_context
+from api.dependencies import db_dependency, bcrypt_context
 from api.schemas.auth import Token, UserCreateRequest
 
 load_dotenv()
