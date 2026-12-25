@@ -2,7 +2,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 
-SQL_ALCHEMY_DATABASE_URL = "sqlite:///workout_app.db"
+SQL_ALCHEMY_DATABASE_URL = "sqlite:///workout.db"
 
 engine = create_engine(
     SQL_ALCHEMY_DATABASE_URL,  # Database to connect to
