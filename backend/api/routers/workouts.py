@@ -1,20 +1,10 @@
-from pydantic import BaseModel
-from typing import Optional
 from fastapi import APIRouter, status
 
 from api.models import Workout
 from api.deps import db_dependency, user_dependency
+from api.schemas.workouts import WorkoutCreate
 
 router = APIRouter(prefix="/workouts", tags=["workouts"])
-
-
-class WorkoutBase(BaseModel):
-    name: str
-    description: Optional[str] = None
-
-
-class WorkoutCreate(WorkoutBase):
-    pass
 
 
 @router.get("/")
