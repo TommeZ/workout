@@ -2,22 +2,24 @@
 
 - [How to Build a Next.js + FastAPI Application](https://www.youtube.com/watch?v=g566eI2EmeY)
 
-## 🚀 Commands
+## 🚀 Backend
 
-**Activate virtual environment**
+Start each command block from the project root. Run the server from `backend/` so SQLite uses `backend/workout.db`.
 
-```bash
-cd backend && source .venv/bin/activate
-```
-
-**Run backend**
+### First-time setup
 
 ```bash
-cd api && fastapi run main.py
+cd backend
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
 ```
 
-**Run frontend**
+### Run locally
 
 ```bash
-npm run dev
+cd backend
+source .venv/bin/activate
+python -m uvicorn api.main:app --reload
 ```
+
+Open the [health check](http://127.0.0.1:8000/) or [interactive API docs](http://127.0.0.1:8000/docs). Press `Ctrl+C` to stop the server.
