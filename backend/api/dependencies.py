@@ -6,7 +6,7 @@ from passlib.context import CryptContext
 from jose import jwt, JWTError
 from dotenv import load_dotenv
 import os
-from .database import SessionLocal
+from api.database import SessionLocal
 
 load_dotenv()
 
@@ -20,13 +20,6 @@ def get_db():
         yield db
     finally:
         db.close()
-
-
-db_dependency = Annotated[Session, Depends(get_db)]
-
-bcrypt_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
-oauth2_bearer = OAuth2PasswordBearer(tokenUrl="auth/token")
-oauth2_bearer_dependency = Annotated[str, Depends(oauth2_bearer)]
 
 
 db_dependency = Annotated[Session, Depends(get_db)]
